@@ -1,0 +1,46 @@
+ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .task-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  
+  .task-item input[type="checkbox"] {
+    margin-right: 10px;
+  }
+  
+  .task-item span {
+    flex-grow: 1;
+    cursor: pointer;
+  }
+  
+  .task-item input[type="text"] {
+    flex-grow: 1;
+    padding: 4px;
+    font-size: 14px;
+  }
+  
+  .delete-btn {
+    margin-left: 10px;
+    background-color: #ff5555;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 4px 8px;
+    cursor: pointer;
+  }
+  
+  .delete-btn:hover {
+    background-color: #e04a4a;
+  }
+  
+  .summary {
+    margin-top: 15px;
+    border-top: 1px solid #ccc;
+    padding-top: 10px;
+  }
+  

@@ -1,0 +1,35 @@
+<table>
+    <tr>
+        <th><h3>Task List</h3></th>
+    </tr>
+</table>
+
+
+
+<ul>
+    <li *ngFor="let task of tasks" class="task-item">
+      <input type="checkbox" [(ngModel)]="task.isCompleted" (change)="toggleTask(task)" />
+  
+      <span *ngIf="editingTaskId !== task.id"
+            [ngStyle]="{'text-decoration': task.isCompleted ? 'line-through' : 'none'}"
+            (click)="startEditing(task)">
+        {{ task.description }}
+      </span>
+  
+      <input *ngIf="editingTaskId === task.id"
+             type="text"
+             [(ngModel)]="editedDescription"
+             (blur)="saveEdit(task)"
+             (keyup.enter)="saveEdit(task)"
+             (keyup.escape)="cancelEdit()" />
+  
+      <button class="delete-btn" (click)="deleteTask(task)">Delete</button>
+    </li>
+  </ul>
+  
+  <div class="summary">
+    <p>Total: {{ taskService.getTaskCount() }}</p>
+    <p>Completed: {{ taskService.getCompletedCount() }}</p>
+    <p>Remaining: {{ taskService.getRemainingCount() }}</p>
+  </div>
+  
